@@ -12,16 +12,16 @@ RUN echo UTC > /etc/timezone
 ENV DCAT_SHA=dfeae13248b93fe542486262254cda7e627da2f6
 ENV HARVEST_SHA=283ac0498fd22056fb8572d49b25cd8492b7178f
 ENV SPATIAL_SHA=d64fd925700990a352ef23ed180c47dbc7277138
-ENV DATAGOVUK_VERSION=master-2.9
+ENV DATAGOVUK_VERSION=release_303
 
-RUN pip install --upgrade setuptools && \
-    pip install -e git+https://github.com/ckan/ckanext-dcat.git@$DCAT_SHA#egg=ckanext-dcat && \
+# RUN pip install setuptools && \
+RUN pip install -e git+https://github.com/ckan/ckanext-dcat.git@$DCAT_SHA#egg=ckanext-dcat && \
     pip install -r https://raw.githubusercontent.com/ckan/ckanext-dcat/$DCAT_SHA/requirements.txt && \
     pip install -e git+https://github.com/alphagov/ckanext-harvest.git@$HARVEST_SHA#egg=ckanext-harvest && \
     pip install -r https://raw.githubusercontent.com/alphagov/ckanext-harvest/$HARVEST_SHA/pip-requirements.txt && \
     pip install -e git+https://github.com/alphagov/ckanext-spatial.git@$SPATIAL_SHA#egg=ckanext-spatial && \
     pip install -r https://raw.githubusercontent.com/alphagov/ckanext-spatial/$SPATIAL_SHA/pip-requirements.txt && \
-    pip install -e git://github.com/alphagov/ckanext-datagovuk.git@$DATAGOVUK_VERSION#egg=ckanext-datagovuk && \
+    pip install -e git+https://github.com/alphagov/ckanext-datagovuk.git@$DATAGOVUK_VERSION#egg=ckanext-datagovuk && \
     pip install -r https://raw.githubusercontent.com/alphagov/ckanext-datagovuk/$DATAGOVUK_VERSION/requirements.txt
 
 # Clone the extension(s) your are writing for your own project in the `src` folder
