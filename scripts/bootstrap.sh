@@ -14,7 +14,7 @@ if [[ ! -z $1 && $1 == '2.7' ]]; then
     SRC_DIR=2.7
     DATAGOVUK_BRANCH=ckan-2.7
 elif [[ ! -z $1 && $1 == '2.9' ]]; then
-    DATAGOVUK_BRANCH=master-2.9
+    DATAGOVUK_BRANCH=main
     HARVEST_FORK=alphagov
     HARVEST_BRANCH=master
     SPATIAL_FORK=alphagov
