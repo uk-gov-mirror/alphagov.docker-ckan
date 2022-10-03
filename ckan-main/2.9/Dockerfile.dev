@@ -57,3 +57,5 @@ RUN cd $SRC_EXTENSIONS_DIR && git clone --branch 2.4.0 https://github.com/geopyt
     python setup.py install && \
     chown ckan $APP_DIR/pycsw.cfg && \
     chmod 644 $APP_DIR/pycsw.cfg
+
+RUN pip install cryptography==2.8
